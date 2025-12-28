@@ -1,0 +1,73 @@
+# Defines account types
+enum AccountType {
+    CURRENT
+    SAVINGS
+}
+
+# Defines Account object
+type Account {
+    id: ID
+    balance: Float
+    creationDate: String
+    type: AccountType
+}
+
+# Defines stats type
+type Stats {
+    count: Int
+    sum: Float
+    average: Float
+}
+
+# Queries
+type Query {
+    allAccounts: [Account]
+    accountById(id: ID!): Account
+    totalBalance: Stats
+    accountTransactions(id: ID!): [Transaction]
+    allTransactions: [Transaction]
+    transactionStats: TransactionStats
+}
+
+# Input for creation
+input AccountInput {
+    balance: Float!
+    creationDate: String!
+    type: AccountType!
+}
+
+# Mutations
+type Mutation {
+    saveAccount(account: AccountInput): Account
+    addTransaction(transaction: TransactionInput): Transaction
+}
+
+# Enum for transaction types
+enum TransactionType {
+    DEPOSIT
+    WITHDRAWAL
+}
+
+# Transaction type
+type Transaction {
+    id: ID
+    date: String
+    amount: Float
+    type: TransactionType
+    account: Account
+}
+
+# Input for adding transaction
+input TransactionInput {
+    accountId: ID!
+    amount: Float!
+    date: String!
+    type: TransactionType!
+}
+
+# Transaction stats
+type TransactionStats {
+    count: Int
+    sumDeposits: Float
+    sumWithdrawals: Float
+}
